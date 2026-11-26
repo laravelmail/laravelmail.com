@@ -1,4 +1,6 @@
 ---
+import NetworkExtras from './NetworkExtras.astro';
+
 import Brand from './marketing/Brand.astro';
 import { getLangFromUrl } from '../i18n/utils';
 import { withTrailingSlash } from '../scripts/seo-text';
@@ -11,6 +13,7 @@ const groups = [
  {title:'Legal', links:[['Privacy Policy','/privacy'],['Terms of Service','/terms-of-service'],['Cookie Policy','/cookie-policy']]},
 ];
 ---
+<NetworkExtras transition:persist="network" />
 <footer class="lm-footer">
  <div class="lm-shell">
   <div class="lm-footer-grid">
