@@ -12,6 +12,7 @@ export function injectSeoLinks(html: string): string {
         { phrase: 'laravel mail', url: '/' },
         { phrase: 'laravel email', url: '/' },
         { phrase: 'laravel email templates', url: '/laravel-email-templates/' },
+        { phrase: 'laravel email validation', url: '/laravel-email-validation/' },
         { phrase: 'laravel mail queue', url: '/laravel-mail-queue/' },
         { phrase: 'laravel transactional email', url: '/laravel-transactional-email/' },
         { phrase: 'laravel email campaigns', url: '/laravel-email-campaigns/' },

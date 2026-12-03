@@ -8,7 +8,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 const lang = getLangFromUrl(Astro.url);
 const url = (path: string) => withTrailingSlash(getRelativeLocaleUrl(lang, path));
 const groups = [
- {title:'Platform', links:[['Product','/product'],['Solutions','/solutions'],['Templates','/templates'],['Validation','/validation'],['Email Agent','/chat'],['Demo','/demo'],['Install','/early-access'],['Deploy','/deploy']]},
+ {title:'Platform', links:[['Product','/product'],['Solutions','/solutions'],['Templates','/templates'],['Validation','/validation'],['Laravel Email Validation','/laravel-email-validation'],['Email Agent','/chat'],['Demo','/demo'],['Install','/early-access'],['Deploy','/deploy']]},
  {title:'Explore', links:[['Blog','/blog'],['Email Marketing','/email-marketing'],['Automation','/email-automation'],['Deliverability','/email-deliverability'],['Mailchimp Alternative','/mailchimp-alternative'],['KumoMTA','/kumomta'],['Careers','/careers'],['Contact','/contact']]},
  {title:'Legal', links:[['Privacy Policy','/privacy'],['Terms of Service','/terms-of-service'],['Cookie Policy','/cookie-policy']]},
 ];
