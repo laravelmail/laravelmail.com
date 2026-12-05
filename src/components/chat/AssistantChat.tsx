@@ -1,6 +1,8 @@
 import { useState, useLayoutEffect, useRef, useCallback, useEffect } from "preact/hooks";
 import type { ComponentChild } from "preact";
 import { fetchWithFallback } from "../../lib/ai-client";
+import EmailPreview from "./EmailPreview";
+import { extractEmail } from "./email-extract.js";
 
 interface OllamaModel {
   name: string;
@@ -234,7 +236,19 @@ export default function AssistantChat() {
     { name: "hf.co/laravelcompany/laravelmail:latest", modified_at: new Date().toISOString(), size: 0 },
   ]);
   const [selectedModel] = useState<string>("hf.co/laravelcompany/laravelmail:latest");
-  const [messages, setMessages] = useState<Message[]>([]);
+  function renderAssistantContent(content: string): ComponentChild {
+  const extracted = extractEmail(content);
+  if (!extracted) return renderMarkdown(content);
+  return (
+    <>
+      {extracted.before && <div className="space-y-2">{renderMarkdown(extracted.before)}</div>}
+      <EmailPreview subject={extracted.email.subject} body={extracted.email.body} />
+      {extracted.after && <div className="space-y-2">{renderMarkdown(extracted.after)}</div>}
+    </>
+  );
+}
+
+const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showDebug, setShowDebug] = useState(false);
@@ -534,7 +548,7 @@ export default function AssistantChat() {
                         }`}
                       >
                         {msg.role === "assistant" ? (
-                          <div className="space-y-2">{renderMarkdown(msg.content)}</div>
+                          <div className="space-y-2">{renderAssistantContent(msg.content)}</div>
                         ) : (
                           <p className="whitespace-pre-wrap">{msg.content}</p>
                         )}
