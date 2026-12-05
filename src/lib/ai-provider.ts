@@ -26,10 +26,18 @@ export interface AIProviderInterface {
 export class LocalProvider implements AIProviderInterface {
   private endpoint: string;
   private model: string;
+  private apiKey?: string;
 
-  constructor(endpoint: string, model: string) {
+  constructor(endpoint: string, model: string, apiKey?: string) {
     this.endpoint = endpoint;
     this.model = model;
+    this.apiKey = apiKey;
+  }
+
+  private headers(): Record<string, string> {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (this.apiKey) headers["Authorization"] = `Bearer ${this.apiKey}`;
+    return headers;
   }
 
   getModel(): string {
@@ -47,7 +55,7 @@ export class LocalProvider implements AIProviderInterface {
 
       const res = await fetch(`${this.endpoint}/api/chat`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: this.headers(),
         body: JSON.stringify({
           model: this.model,
           messages: [{ role: "user", content: "ping" }],
@@ -97,7 +105,7 @@ export class LocalProvider implements AIProviderInterface {
 
       const res = await fetch(`${this.endpoint}/v1/chat/completions`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: this.headers(),
         body: JSON.stringify(body),
         signal: abortController.signal,
       });

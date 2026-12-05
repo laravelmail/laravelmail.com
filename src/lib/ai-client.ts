@@ -26,6 +26,13 @@ function getOpenRouterBaseUrl(): string {
   return DEFAULT_OPENROUTER_BASE_URL;
 }
 
+function getPrimaryAiToken(): string | undefined {
+  if (import.meta.env.SSR) {
+    return import.meta.env.PRIMARY_AI_TOKEN?.trim() || undefined;
+  }
+  return undefined;
+}
+
 function getPrimaryEndpoint(): string {
   const publicEndpoint = import.meta.env.PUBLIC_PRIMARY_AI_ENDPOINT?.trim();
   if (publicEndpoint) return publicEndpoint;
@@ -118,7 +125,7 @@ export async function generateWithProviderFallback(
   const openRouterModel = getOpenRouterModel();
   const openRouterBaseUrl = getOpenRouterBaseUrl();
 
-  const localProvider = new LocalProvider(primaryEndpoint, DEFAULT_PRIMARY_MODEL);
+  const localProvider = new LocalProvider(primaryEndpoint, DEFAULT_PRIMARY_MODEL, getPrimaryAiToken());
   const openRouterProvider = openRouterApiKey
     ? new OpenRouterProvider(openRouterApiKey, openRouterModel, openRouterBaseUrl)
     : null;
