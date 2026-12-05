@@ -108,11 +108,7 @@ export class LocalProvider implements AIProviderInterface {
         headers: this.headers(),
         body: JSON.stringify(body),
         signal: abortController.signal,
-        redirect: "manual",
       });
-      if (res.status >= 300 && res.status < 400) {
-        console.error(`LocalProvider redirect from ${this.endpoint}: HTTP ${res.status} -> ${res.headers.get("location")}`);
-      }
 
       clearTimeout(timeoutId);
 
