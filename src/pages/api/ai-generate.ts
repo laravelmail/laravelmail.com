@@ -27,7 +27,7 @@ export async function GET(event: any) {
   }
 
   try {
-    const result = await generateWithProviderFallback(prompt);
+    const result = await generateWithProviderFallback(prompt, { env: (event.locals as any)?.runtime?.env });
 
     return new Response(
       JSON.stringify({
@@ -67,7 +67,7 @@ export async function POST(event: any) {
       );
     }
 
-    const result = await generateWithProviderFallback(prompt);
+    const result = await generateWithProviderFallback(prompt, { env: (event.locals as any)?.runtime?.env });
 
     return new Response(
       JSON.stringify({

@@ -107,6 +107,7 @@ export async function generateWithProviderFallback(
     temperature?: number;
     stream?: boolean;
     onChunk?: (chunk: string) => void;
+    env?: Record<string, string | undefined>;
   }
 ): Promise<{
   text: string;
@@ -120,12 +121,16 @@ export async function generateWithProviderFallback(
   };
   finishReason?: string;
 }> {
-  const primaryEndpoint = getPrimaryEndpoint();
-  const openRouterApiKey = getOpenRouterApiKey();
-  const openRouterModel = getOpenRouterModel();
-  const openRouterBaseUrl = getOpenRouterBaseUrl();
+  // Cloudflare Workers secrets/vars live on the runtime env binding
+  // (locals.runtime.env); import.meta.env only covers local dev.
+  const runtimeEnv = options?.env;
+  const primaryEndpoint = runtimeEnv?.PUBLIC_PRIMARY_AI_ENDPOINT?.trim() || getPrimaryEndpoint();
+  const primaryAiToken = runtimeEnv?.PRIMARY_AI_TOKEN?.trim() || getPrimaryAiToken();
+  const openRouterApiKey = runtimeEnv?.OPENROUTER_API_KEY?.trim() || getOpenRouterApiKey();
+  const openRouterModel = runtimeEnv?.OPENROUTER_MODEL?.trim() || getOpenRouterModel();
+  const openRouterBaseUrl = runtimeEnv?.OPENROUTER_BASE_URL?.trim() || getOpenRouterBaseUrl();
 
-  const localProvider = new LocalProvider(primaryEndpoint, DEFAULT_PRIMARY_MODEL, getPrimaryAiToken());
+  const localProvider = new LocalProvider(primaryEndpoint, DEFAULT_PRIMARY_MODEL, primaryAiToken);
   const openRouterProvider = openRouterApiKey
     ? new OpenRouterProvider(openRouterApiKey, openRouterModel, openRouterBaseUrl)
     : null;

@@ -14,7 +14,14 @@ test('primary token is read from the SSR env only', () => {
 });
 
 test('primary token is passed to the LocalProvider', () => {
-  assert.match(client, /new LocalProvider\(primaryEndpoint, DEFAULT_PRIMARY_MODEL, getPrimaryAiToken\(\)\)/);
+  assert.match(client, /runtimeEnv\?\.PRIMARY_AI_TOKEN\?\.trim\(\) \|\| getPrimaryAiToken\(\)/);
+  assert.match(client, /new LocalProvider\(primaryEndpoint, DEFAULT_PRIMARY_MODEL, primaryAiToken\)/);
+});
+
+test('the API endpoint forwards the Workers runtime env binding', () => {
+  const endpoint = readFileSync(new URL('../src/pages/api/ai-generate.ts', import.meta.url), 'utf8');
+  const calls = endpoint.match(/generateWithProviderFallback\(prompt, \{ env: \(event\.locals as any\)\?\.runtime\?\.env \}\)/g) || [];
+  assert.equal(calls.length, 2, 'GET and POST both forward locals.runtime.env');
 });
 
 test('LocalProvider sends Authorization only when a key is configured', () => {
