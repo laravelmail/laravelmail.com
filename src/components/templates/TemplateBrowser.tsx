@@ -198,7 +198,7 @@ export default function TemplateBrowser(props: TemplateBrowserProps) {
                       )}
                       <div className="flex items-center justify-between">
                         <a
-                          href={`/templates/${template.slug}`}
+                          href={`/templates/${template.slug}/`}
                           className="inline-flex items-center text-brand-primary font-bold hover:underline group-hover:translate-x-1 transition-transform"
                         >
                           View Template

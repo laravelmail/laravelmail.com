@@ -101,7 +101,7 @@ const seoDesc = meta?.description
                 <div class="flex flex-wrap gap-2">
                   {meta.industries.map((ind) => (
                     <a
-                      href={`/templates?industry=${encodeURIComponent(ind)}`}
+                      href={`/templates?industry=${encodeURIComponent(ind)}/`}
                       class="px-3 py-1 bg-brand-primary/20 text-brand-primary text-xs font-bold rounded-full hover:bg-brand-primary/30 transition-all"
                     >
                       {ind}
@@ -117,7 +117,7 @@ const seoDesc = meta?.description
                 <div class="flex flex-wrap gap-2">
                   {meta.message_types.map((mt) => (
                     <a
-                      href={`/templates?message_type=${encodeURIComponent(mt)}`}
+                      href={`/templates?message_type=${encodeURIComponent(mt)}/`}
                       class="px-3 py-1 bg-white/5 text-gray-300 text-xs rounded-full hover:bg-white/10 transition-all"
                     >
                       {mt}

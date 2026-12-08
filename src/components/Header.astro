@@ -6,7 +6,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import AlgoliaDocSearch from './search/AlgoliaDocSearch';
 const lang = getLangFromUrl(Astro.url);
 const url = (path: string) => withTrailingSlash(getRelativeLocaleUrl(lang, path));
-const links = [['Product','/product'],['Solutions','/solutions'],['Templates','/templates'],['Validation','/validation'],['Email Agent','/chat'],['Blog','/blog']];
+const links = [['Product','/product/'],['Solutions','/solutions/'],['Templates','/templates/'],['Validation','/validation/'],['Email Agent','/chat/'],['Blog','/blog/']];
 ---
 <header class="lm-header">
   <div class="lm-shell lm-nav">
