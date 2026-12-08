@@ -206,6 +206,12 @@ export default function TemplateBrowser(props: TemplateBrowserProps) {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                           </svg>
                         </a>
+                        <a
+                          href={`/templates/${template.slug}#editor`}
+                          className="inline-flex items-center text-gray-300 text-sm font-semibold hover:text-white"
+                        >
+                          Edit
+                        </a>
                       </div>
                     </div>
                   </div>

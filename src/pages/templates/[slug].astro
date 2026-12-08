@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { listTemplates, getTemplateMeta, getThumbnailUrl } from "../../lib/api/client";
 import type { TemplateMeta } from "../../lib/api/types";
+import { templateEditorUrl } from "../../lib/templates-editor.mjs";
 
 export async function getStaticPaths() {
   const allTemplates: { slug: string; name: string }[] = [];
@@ -44,6 +45,13 @@ try {
     return new Response(notFound.body, { status: 404, headers: notFound.headers });
   }
   apiFailed = true;
+}
+
+let editorUrl: string | null = null;
+try {
+  editorUrl = templateEditorUrl(slug);
+} catch {
+  editorUrl = null;
 }
 
 const seoTitle = meta
@@ -133,6 +141,13 @@ const seoDesc = meta?.description
             )}
 
             <div class="mt-6 space-y-3">
+              {editorUrl && <a
+                href="#editor"
+                data-open-editor
+                class="inline-flex w-full items-center justify-center gap-2 px-4 py-3 bg-brand-primary hover:bg-brand-primary/90 rounded-xl text-white font-semibold transition-all"
+              >
+                Edit this template
+              </a>}
               <a
                 href={`https://github.com/laravelmail/${encodeURIComponent(slug)}`}
                 target="_blank"
@@ -159,6 +174,49 @@ const seoDesc = meta?.description
           </div>
         </div>
       </div>
+
+      {editorUrl && <section id="editor" class="mt-12" aria-labelledby="editor-title">
+        <div class="bg-brand-bg-card/40 backdrop-blur-md rounded-2xl border border-white/10 p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <h2 id="editor-title" class="text-xl font-bold text-white">Template editor</h2>
+              <p class="text-gray-400 text-sm mt-1">Edit this design visually, then save it or export the HTML. Log in inside the editor to save.</p>
+            </div>
+            <div class="flex gap-3">
+              <button type="button" id="editor-toggle" class="px-4 py-2 bg-brand-primary rounded-xl text-white text-sm font-semibold hover:bg-brand-primary/90 transition-all">Open editor</button>
+              <a href={editorUrl} target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-white text-sm font-semibold transition-all">Open in new tab</a>
+            </div>
+          </div>
+          <div id="editor-frame" data-src={editorUrl} class="hidden rounded-xl overflow-hidden border border-white/10 bg-gray-900/50"></div>
+        </div>
+      </section>}
     </div>
   </main>
 </Layout>
+
+<script>
+  const toggle = document.getElementById("editor-toggle");
+  const frameBox = document.getElementById("editor-frame");
+  let open = false;
+  function setOpen(next) {
+    if (!toggle || !frameBox) return;
+    open = next;
+    if (open && !frameBox.querySelector("iframe")) {
+      const frame = document.createElement("iframe");
+      frame.src = frameBox.dataset.src || "";
+      frame.title = "Template editor";
+      frame.loading = "lazy";
+      frame.setAttribute("allow", "clipboard-write; fullscreen");
+      frame.style.cssText = "width:100%;height:85vh;min-height:640px;border:0;display:block;background:#0f172a";
+      frameBox.appendChild(frame);
+    }
+    frameBox.classList.toggle("hidden", !open);
+    toggle.textContent = open ? "Close editor" : "Open editor";
+    if (open) frameBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  toggle?.addEventListener("click", () => setOpen(!open));
+  document.querySelectorAll("[data-open-editor]").forEach((el) =>
+    el.addEventListener("click", (e) => { e.preventDefault(); setOpen(true); }),
+  );
+  if (location.hash === "#editor") setOpen(true);
+</script>
