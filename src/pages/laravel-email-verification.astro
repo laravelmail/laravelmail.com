@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductIntro from '../components/marketing/ProductIntro.astro';
+export const prerender = true;
+const deploy = `# Run from an authorized checkout of the standalone verifier
+# Bind the host port to 127.0.0.1:1098:1098 in docker-compose.yml first.
+docker compose up -d --build
+curl --fail http://127.0.0.1:1098/health`;
+const verify = `curl --fail-with-body http://127.0.0.1:1098/api/v1/verify-email \\
+  -H 'Content-Type: application/json' \\
+  -d '{"email":"catchall@verify-test.laravelmail.com"}'`;
+const php = `// config/services.php
+'email_verifier' => ['url' => env('EMAIL_VERIFIER_URL')],
+
+// In a queued job, after validating the request.
+$verdict = Http::acceptJson()->timeout(12)
+    ->post(rtrim(config('services.email_verifier.url'), '/') . '/api/v1/verify-email', [
+        'email' => $email,
+        'timeout' => 8,
+    ])->throw()->json('verdict');`;
+---
+<Layout title="Laravel Email Verification | Laravel Mail" description="Use Laravel Mail's verification API from a Laravel job and deploy the standalone verifier on your own server with Docker Compose.">
+  <ProductIntro eyebrow="VERIFICATION / SELF-HOSTED API" title="Laravel Email" accent="Verification" description="Check whether an address is likely to receive mail. Use Laravel Mail's hosted workbench to explore the verdict, or connect your Laravel app to a verifier you run yourself." image="/screens/product/validation.webp" alt="Laravel Mail validation interface with verification verdicts" href="/validation/" cta="Try Validation" />
+  <section class="lm-section lm-section-tinted"><div class="lm-shell">
+    <div class="lm-section-heading"><span class="lm-eyebrow">01 / READ THE VERDICT</span><h2>Check deliverability. Confirm ownership separately.</h2><p class="lm-muted">The verifier checks syntax, DNS and mailbox signals where available. It does not prove a person controls the address or guarantee delivery. For account ownership, send your normal Laravel verification link and wait for the recipient to confirm.</p></div>
+    <div class="lm-process-grid">
+      <article class="lm-process"><h3>Safe</h3><p>Signals support delivery. Keep the address eligible, subject to your consent and sending rules.</p></article>
+      <article class="lm-process"><h3>Risky or unknown</h3><p>Review catch-all addresses and inconclusive checks. A blocked SMTP probe is not proof the address is invalid.</p></article>
+      <article class="lm-process"><h3>Invalid</h3><p>Review the reason and suppress confirmed invalid addresses from campaign sends.</p></article>
+    </div>
+  </div></section>
+  <section class="lm-section" id="self-hosted"><div class="lm-shell verifier-details">
+    <div class="lm-section-heading"><span class="lm-eyebrow">02 / DEPLOY</span><h2>Run the standalone verifier</h2><p class="lm-muted">You need Docker with Compose and authorized access to the standalone verifier source. Its source repository is not a public download. This service runs separately from the Laravel Mail application.</p></div>
+    <ol>
+      <li>Use the supplied Docker Compose file. Before starting it on a host, change the port mapping from <code>1098:1098</code> to <code>127.0.0.1:1098:1098</code> for a local smoke test. The API listens on port <code>1098</code> inside the container.</li>
+      <li>Start the service and check <code>GET /health</code>. The expected body is <code>{'{"status":"healthy"}'}</code>. This checks API availability, not SMTP reachability.</li>
+      <li>Keep the service on a private network or behind an authenticated HTTPS proxy. For Coolify, the service port is <code>1098</code>. Allow outbound TCP port 25 only if you need direct SMTP probes and your hosting provider allows it. A blocked probe may leave a verdict inconclusive.</li>
+      <li>The supplied Compose file mounts the checkout at <code>/app</code>. If you retain verification data, preserve and protect <code>data/email_validation.db</code>; control access, backups and retention. Redacted text logs are not a substitute for a data-retention policy.</li>
+    </ol>
+    <pre class="lm-code"><code>{deploy}</code></pre>
+  </div></section>
+  <section class="lm-section lm-section-tinted" id="usage"><div class="lm-shell verifier-details">
+    <div class="lm-section-heading"><span class="lm-eyebrow">03 / USE</span><h2>Try a check without contacting a mailbox</h2><p class="lm-muted">On a build that supports the reserved test domain, this address produces a simulated <code>risky</code> verdict and a <code>review</code> recommendation without mailbox traffic. Read <code>verdict.status</code> and <code>verdict.recommendation</code> rather than relying on the HTTP status alone.</p></div>
+    <pre class="lm-code"><code>{verify}</code></pre>
+    <h3>Call it from Laravel</h3><p class="lm-muted">Import <code>Illuminate\Support\Facades\Http</code> in your job and set <code>EMAIL_VERIFIER_URL</code> to the base URL reachable from the queue worker. A worker in another container needs the private service address, not its own localhost. Handle HTTP errors and timeouts separately from an invalid address; retry transient failures according to your queue policy.</p>
+    <pre class="lm-code"><code>{php}</code></pre>
+    <div class="lm-actions"><a class="lm-button" href="/validation/">Try Validation</a><a class="lm-button lm-button-outline" href="/laravel-email-validation/">Validation guide</a></div>
+  </div></section>
+</Layout>
+<style>
+.verifier-details ol { padding-left: 1.5rem; margin: 1rem 0 1.5rem; }
+.verifier-details li { padding-bottom: .65rem; }
+.verifier-details pre { max-width: 100%; overflow-x: auto; margin: 1.2rem 0 1.7rem; white-space: pre; }
+.verifier-details h3 { margin-top: 1.5rem; }
+</style>
