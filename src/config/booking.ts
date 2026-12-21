@@ -12,6 +12,6 @@ export function calendlyEmbedUrl(configured?: string): string {
   url.searchParams.set('embed_domain', 'laravelmail.com');
   url.searchParams.set('embed_type', 'Inline');
   url.searchParams.set('hide_gdpr_banner', '0');
-  url.searchParams.set('primary_color', '7c3aed');
+  url.searchParams.set('primary_color', 'd90022');
   return url.toString();
 }

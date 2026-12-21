@@ -1,0 +1,645 @@
+/* Marketing-site palette only. App, API, route and embed behavior are unchanged. */
+html.marketing-light {
+  color-scheme: light;
+  --lm-ink: #121a32;
+  --lm-text: #3e485f;
+  --lm-muted: #4e576d;
+  --lm-accent: #d90022;
+  --lm-accent-deep: #b50020;
+  --lm-line: #e5e7f0;
+  --lm-white: #fff;
+  --lm-paper: #fcfcff;
+  --lm-tint: #f4f4ff;
+  --bg-body: var(--lm-paper);
+  --brand-bg-darker: var(--lm-tint);
+}
+.marketing-light body {
+  background: var(--lm-paper) !important;
+  color: var(--lm-ink);
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+.marketing-light :is(h1, h2, h3, h4) {
+  font-family: inherit;
+}
+.marketing-light :is(.lm-shell, .container-custom) {
+  max-width: 1144px;
+}
+.marketing-light .lm-header {
+  background: rgba(248, 248, 255, 0.96);
+  border-color: var(--lm-line);
+}
+.marketing-light .lm-nav {
+  min-height: 76px;
+  gap: 18px;
+}
+.marketing-light .lm-brand {
+  color: var(--lm-ink);
+}
+.marketing-light .lm-brand img {
+  width: 34px;
+  height: 34px;
+}
+.marketing-light .lm-brand > span {
+  font:
+    760 21px/1.15 "Inter Variable",
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+.marketing-light .lm-brand > span > span {
+  display: inline;
+  color: var(--lm-accent);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.marketing-light .lm-header a {
+  color: var(--lm-ink);
+}
+.marketing-light .lm-desktop-nav {
+  gap: 20px;
+}
+.marketing-light .lm-desktop-nav a {
+  position: relative;
+  color: var(--lm-ink);
+}
+.marketing-light .lm-desktop-nav a[aria-current="page"]::after {
+  display: block;
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  width: auto;
+  height: 2px;
+  background: var(--lm-accent);
+  border-radius: 2px;
+}
+.marketing-light .lm-mobile-nav summary {
+  color: var(--lm-ink);
+  border-color: #d6d9e9;
+  background: white;
+  min-height: 42px;
+}
+.marketing-light .lm-mobile-nav nav {
+  background: white;
+  border-color: var(--lm-line);
+}
+.marketing-light .lm-mobile-nav a:hover {
+  background: var(--lm-tint);
+  color: var(--lm-accent-deep);
+}
+.marketing-light :is(.lm-button, .btn-primary) {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 17px;
+  min-height: 44px;
+  background: var(--lm-accent);
+  border-color: var(--lm-accent);
+  color: white;
+  box-shadow: 0 4px 9px #af0c2420;
+  font-weight: 700;
+}
+.marketing-light .lm-actions > .lm-button {
+  flex: 0 1 auto;
+}
+.marketing-light .lm-header .lm-header-cta {
+  background: var(--lm-ink);
+  border-color: var(--lm-ink);
+  color: white;
+  box-shadow: none;
+}
+.marketing-light :is(.lm-button, .btn-primary):hover {
+  background: var(--lm-accent-deep);
+  border-color: var(--lm-accent-deep);
+  color: white;
+}
+.marketing-light .lm-button-outline {
+  color: var(--lm-ink);
+  background: white;
+  border-color: #a8acbd;
+  box-shadow: none;
+}
+.marketing-light .lm-button-outline:hover {
+  color: var(--lm-ink);
+  background: var(--lm-tint);
+  border-color: #8a90a8;
+}
+.marketing-light :is(a, button, summary):focus-visible {
+  outline: 2px solid #3556bc;
+  outline-offset: 3px;
+}
+.marketing-light
+  :is(
+    .lm-lead,
+    .lm-muted,
+    .lm-card p,
+    .lm-process p,
+    .lm-benefits p,
+    .lm-faq p,
+    .lm-booking-note,
+    .lm-contact-details,
+    .lm-family-card p,
+    .lm-product-frame figcaption
+  ) {
+  color: var(--lm-muted);
+}
+.marketing-light .lm-eyebrow {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  color: #a90022;
+  background: #ffe8ec;
+  border: 0;
+  border-radius: 50px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+}
+.marketing-light :is(.lm-gradient, .gradient-text) {
+  color: var(--lm-accent-deep);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.marketing-light
+  :is(.lm-section, .lm-tool-section)
+  :is(h1, h2, h3):not([class*="text-"]) {
+  color: var(--lm-ink);
+}
+.marketing-light
+  :is(
+    .lm-card,
+    .lm-process,
+    .lm-benefits article,
+    .lm-faq details,
+    .lm-tool-panel,
+    .lm-family-card,
+    .lm-contact-details,
+    .lm-product-frame,
+    .lm-feature-strip,
+    .lm-hero-product
+  ) {
+  background: white;
+  border-color: var(--lm-line);
+  color: var(--lm-ink);
+}
+.marketing-light .lm-process > span {
+  background: #ebefff;
+  color: #3557b7;
+}
+.marketing-light .lm-product-frame {
+  box-shadow: 0 19px 42px #353a7c21;
+}
+.marketing-light .lm-section-tinted {
+  background: var(--lm-tint);
+  border-color: var(--lm-line);
+}
+.marketing-light :is(.lm-product-hero, .lm-solutions-hero) {
+  background:
+    radial-gradient(ellipse at 82% 15%, #e1e2ff 0%, transparent 43%),
+    linear-gradient(#f7f7ff, var(--lm-paper));
+}
+.marketing-light .lm-cta-panel {
+  background: linear-gradient(111deg, #f6f6ff 5%, #e8eaff 65%, #d8dbff);
+  border-color: #e7e5f8;
+  color: var(--lm-ink);
+}
+.marketing-light .lm-cta-panel::before {
+  display: none;
+}
+.marketing-light .lm-stack {
+  background: #f0f1ff;
+  border-color: var(--lm-line);
+}
+.marketing-light .lm-stack :is(span, strong) {
+  color: var(--lm-text);
+}
+.marketing-light
+  main
+  a:not([class*="bg-"]):not(.btn):not(.lm-button):not(.lm-card-image):not(
+    .lm-brand
+  ),
+.marketing-light :is(.lm-text-link, .lm-contact-details a, .lm-booking-note a) {
+  color: var(--lm-accent-deep);
+}
+.marketing-light .lm-resource:hover {
+  background: var(--lm-tint);
+  border-color: #c7cbea;
+}
+.marketing-light .lm-footer {
+  color: var(--lm-muted);
+  background: #f7f7fd;
+  border-color: var(--lm-line);
+}
+.marketing-light .lm-footer :is(a, address) {
+  color: var(--lm-muted);
+}
+.marketing-light .lm-footer a:hover {
+  color: var(--lm-accent-deep);
+}
+.marketing-light .lm-footer h2 {
+  color: var(--lm-ink);
+}
+.marketing-light .lm-footer-bottom {
+  border-color: var(--lm-line);
+}
+.marketing-light .lc-net {
+  background: #f0f2fc;
+  color: var(--lm-ink);
+  border-color: var(--lm-line);
+}
+.marketing-light .lc-net :is(.lc-net-title, .lc-net-list span) {
+  color: var(--lm-muted);
+}
+.marketing-light .lc-net-list strong {
+  color: var(--lm-ink);
+}
+.marketing-light .lc-net-list a {
+  background: white;
+  border-color: var(--lm-line);
+}
+.marketing-light .lc-net-list a:hover {
+  background: white;
+  border-color: var(--lm-accent);
+}
+/* Legacy prose/card utilities: convert implicit dark surfaces. Code blocks, media and
+   statuses keep their own foreground/background pair. */
+.marketing-light
+  main
+  :is(
+    .bg-brand-bg,
+    .bg-brand-bg\/50,
+    .bg-brand-bg-darker\/40,
+    .bg-brand-bg-card\/40,
+    .bg-brand-bg-card,
+    .bg-white\/5,
+    .bg-white\/10,
+    .bg-slate-800\/80
+  ) {
+  background-color: white;
+}
+.marketing-light
+  main
+  :is(
+    section.bg-brand-bg,
+    section.bg-brand-bg\/50,
+    section.bg-brand-bg-darker\/40
+  ) {
+  background-color: var(--lm-tint);
+}
+.marketing-light main :is(.border-white\/10, .border-violet-500\/20) {
+  border-color: var(--lm-line);
+}
+.marketing-light
+  main
+  :is(
+    .text-heading-1,
+    h1.text-white,
+    h2.text-white,
+    h3.text-white,
+    h4.text-white,
+    article p.text-white
+  ) {
+  color: var(--lm-ink);
+}
+.marketing-light
+  main
+  :is(.text-heading-3, .text-gray-300, .text-gray-400, .text-gray-500) {
+  color: var(--lm-muted);
+}
+.marketing-light
+  main
+  :is(pre, code, .lm-code)
+  :is(.text-gray-300, .text-gray-400, .text-white) {
+  color: #e5e7eb;
+}
+.marketing-light main pre:is(.text-gray-300, .text-gray-400),
+.marketing-light main .lm-code {
+  color: #e5e7eb;
+}
+.marketing-light
+  main
+  :is(
+    .text-primary,
+    .text-brand-primary,
+    .text-purple-400,
+    .text-violet-400,
+    .text-pink-400
+  ) {
+  color: var(--lm-accent-deep);
+}
+.marketing-light main :is(.bg-brand-primary, .bg-primary) {
+  background-color: var(--lm-accent);
+}
+.marketing-light
+  main
+  :is(.bg-brand-primary\/10, .bg-brand-primary\/20, .bg-primary\/10) {
+  background-color: #ffe8ec;
+}
+.marketing-light
+  main
+  :is(section, article)
+  :is(.text-green-400, .text-blue-400, .text-amber-400) {
+  color: #245d84;
+}
+.marketing-light main .lm-agent > astro-island > div {
+  border-color: var(--lm-line);
+  background: white;
+}
+.marketing-light
+  :is(
+    .lm-template-filters select,
+    .lm-template-filters input,
+    .lm-validation-workbench input,
+    .lm-validation-workbench select
+  ) {
+  color: var(--lm-ink);
+  background: white;
+  border-color: #babfd0;
+}
+.marketing-light [data-lm-action="true"] {
+  color: var(--lm-ink);
+  background: white;
+  border-color: #a8acbd;
+}
+.marketing-light .lm-template-pagination button:disabled {
+  opacity: 0.58;
+}
+.marketing-light .lm-tool-section#interactive-dashboard {
+  padding-top: 42px;
+}
+@media (max-width: 1100px) {
+  .marketing-light .lm-desktop-nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .marketing-light .lm-nav {
+    min-height: 63px;
+  }
+}
+.marketing-light
+  main
+  article
+  .prose
+  :is(h2, h3, h4, p, strong, li, dt, dd, blockquote, span:not([class])) {
+  color: var(--lm-ink);
+}
+.marketing-light main article .prose :is(pre, pre *, code) {
+  color: inherit;
+}
+.marketing-light main article .prose pre {
+  background: #17223c;
+  color: #e5e7eb;
+  padding: 1rem;
+  border-radius: 12px;
+  overflow: auto;
+}
+.marketing-light main article .prose :not(pre) > code {
+  background: #f1f3fa;
+  color: #482046;
+  padding: 0.13em 0.3em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.marketing-light main article .prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.marketing-light main article .prose .bg-white {
+  color: var(--lm-ink);
+  background: white;
+  border-color: var(--lm-line);
+}
+.marketing-light main article :is(span.text-white, .text-gray-200) {
+  color: var(--lm-ink);
+}
+.marketing-light
+  main
+  article
+  :is(pre, pre *)
+  :is(span.text-white, .text-gray-200) {
+  color: inherit;
+}
+.marketing-light .lm-header {
+  padding-block: env(safe-area-inset-top, 0) 0;
+}
+.marketing-light .lm-desktop-nav a {
+  padding-inline: 3px;
+}
+.marketing-light .lm-product-hero .lm-button {
+  margin-top: 18px;
+}
+.marketing-light .lm-blog-post h1 {
+  overflow-wrap: anywhere;
+}
+.marketing-light .lm-blog-avatar {
+  border-color: var(--lm-line);
+  object-fit: cover;
+}
+.marketing-light .lm-blog-thumbnail {
+  background: radial-gradient(ellipse at 68% 22%, #e7e4ff 0%, #f5f5ff 67%);
+}
+.marketing-light .lm-blog-thumbnail > .absolute {
+  display: none;
+}
+.marketing-light #main-content :is(.lm-blog-index, .lm-blog-post) article h2 a {
+  color: var(--lm-ink);
+  text-decoration: none;
+}
+.marketing-light
+  #main-content
+  :is(.lm-blog-index, .lm-blog-post)
+  article
+  h2
+  a:hover {
+  color: var(--lm-accent-deep);
+  text-decoration: underline;
+}
+.marketing-light main .gradient-text {
+  background: none !important;
+  color: var(--lm-accent-deep);
+  -webkit-text-fill-color: currentColor;
+}
+.marketing-light .lm-contact-details :is(.text-slate-300, .text-slate-400) {
+  color: var(--lm-muted);
+}
+.marketing-light
+  .lm-contact-details
+  .bg-gradient-to-r.from-violet-600.to-pink-600 {
+  background: linear-gradient(115deg, #e9eaff, #f9ecf1);
+  color: var(--lm-ink);
+}
+.marketing-light
+  .lm-contact-details
+  .bg-gradient-to-r.from-violet-600.to-pink-600
+  a,
+.marketing-light
+  .lm-contact-details
+  .bg-gradient-to-r.from-violet-600.to-pink-600
+  .text-violet-100 {
+  color: var(--lm-text);
+}
+.marketing-light
+  #main-content
+  .lm-contact-details
+  a.bg-gradient-to-r.from-violet-600.to-pink-600 {
+  background: var(--lm-accent);
+  color: white;
+}
+.marketing-light .lm-contact-details .bg-slate-900\/50 {
+  background: var(--lm-tint);
+  border-color: var(--lm-line);
+}
+.marketing-light .lm-contact-details .bg-slate-800 {
+  background: white;
+  border: 1px solid var(--lm-line);
+}
+.marketing-light .lm-booking {
+  background: #fafaff;
+  border: 1px solid var(--lm-line);
+}
+.marketing-light .lm-landing-cta {
+  position: relative;
+  padding: clamp(24px, 4vw, 54px);
+}
+.marketing-light .lm-landing-cta .lm-button {
+  margin-top: 8px;
+}
+@media (min-width: 900px) {
+  .marketing-light .lm-landing-cta {
+    padding-right: 180px;
+  }
+  .marketing-light .lm-landing-cta::after {
+    content: "";
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-10deg);
+    background-color: var(--lm-accent);
+    pointer-events: none;
+    mask: center/contain no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+  }
+  .marketing-light .lm-landing-cta-validation::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-3 7-10V6l-7-3-7 3v6c0 7 7 10 7 10Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  }
+}
+@media (max-width: 760px) {
+  .marketing-light :is(.lm-blog-index, .lm-blog-post) {
+    padding-top: 56px;
+  }
+}
+/* The validator is an island with its own palette. Keep status meaning and code
+   contrast while matching the marketing page around it. */
+.marketing-light .lm-validation-workbench section {
+  grid-template-columns: minmax(0, 1fr);
+}
+.marketing-light .lm-validation-workbench section > * {
+  min-width: 0;
+}
+.marketing-light
+  .lm-validation-workbench
+  :is(.bg-slate-950\/45, .bg-slate-950\/80, .bg-slate-900, .bg-slate-900\/70) {
+  background-color: #fff;
+}
+.marketing-light
+  .lm-validation-workbench
+  :is(.text-slate-100, .text-slate-200, .text-white:not(button)) {
+  color: var(--lm-ink);
+}
+.marketing-light
+  .lm-validation-workbench
+  :is(.text-slate-300, .text-slate-400, .text-slate-500) {
+  color: var(--lm-muted);
+}
+.marketing-light .lm-validation-workbench :is(.text-amber-50, .text-amber-100) {
+  color: #784600;
+}
+.marketing-light .lm-validation-workbench :is(.text-rose-50, .text-rose-100) {
+  color: #8c1732;
+}
+.marketing-light
+  .lm-validation-workbench
+  :is(.text-emerald-50, .text-emerald-100) {
+  color: #14563d;
+}
+.marketing-light .lm-validation-workbench .text-cyan-100 {
+  color: #a90022;
+  background-color: #ffe8ec;
+  border-color: #f4bec9;
+}
+.marketing-light .lm-validation-workbench pre {
+  color: #e5e7eb;
+  background: #17223c;
+}
+.marketing-light .lm-validation-workbench .shadow-2xl {
+  box-shadow: 0 16px 35px #33387812;
+}
+.marketing-light .lm-validation-workbench button.bg-gradient-to-r {
+  background: var(--lm-accent);
+  color: white;
+}
+.marketing-light .lm-validation-workbench button.bg-gradient-to-r:hover {
+  background: var(--lm-accent-deep);
+}
+@media (min-width: 992px) {
+  .marketing-light
+    .lm-validation-workbench
+    section.lg\:grid-cols-\[1\.35fr_0\.65fr\] {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  }
+  .marketing-light
+    .lm-validation-workbench
+    section.lg\:grid-cols-\[1\.1fr_0\.9fr\] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+.marketing-light .lm-agent .bg-purple-600 {
+  background: var(--lm-accent);
+}
+.marketing-light .lm-agent .bg-purple-600:hover {
+  background: var(--lm-accent-deep);
+}
+.marketing-light .lm-agent .bg-gradient-to-br.from-purple-500.to-pink-500 {
+  background: linear-gradient(135deg, #d90022, #ab164f);
+}
+.marketing-light .lm-agent :is(.text-purple-600, .text-pink-600) {
+  color: var(--lm-accent-deep);
+}
+.marketing-light .lm-agent pre.text-gray-100,
+.marketing-light .lm-agent div.bg-gray-800.text-gray-300 {
+  color: #e5e7eb;
+}
+.marketing-light #interactive-dashboard {
+  scroll-margin-top: 20px;
+}
+.marketing-light .lm-process {
+  border: 1px solid var(--lm-line);
+  border-radius: 15px;
+  padding: 22px;
+}
+.marketing-light #main-content .lm-validation-workbench pre {
+  color: #e5e7eb;
+}
+.marketing-light .lm-validation-workbench .lm-validation-domain-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.marketing-light .lm-validation-domain-controls input {
+  grid-column: 1/-1;
+}
+.marketing-light .lm-validation-domain-controls button {
+  width: 100%;
+}
+.marketing-light
+  .lm-validation-workbench
+  .lm-validation-domain-controls
+  .bg-emerald-400 {
+  background: #d8f3e7;
+  color: #104f36;
+}

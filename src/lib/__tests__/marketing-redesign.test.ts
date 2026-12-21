@@ -22,8 +22,8 @@ describe('marketing redesign guardrails',()=>{
   expect(middleware).toContain('status: 404');
   expect(middleware).toContain("context.rewrite('/404')");
  });
- it('keeps the dark mode contract and content visible without scroll observers',()=>{
-  expect(source('src/layouts/Layout.astro')).toContain('<html lang={lang} class="dark">');
+ it('uses light marketing mode and content visible without scroll observers',()=>{
+  expect(source('src/layouts/Layout.astro')).toContain('<html lang={lang} class="marketing-light">');
   expect(source('src/styles/marketing.css')).toContain('.js .animate-on-scroll,.js .animate-on-scroll.animated{opacity:1!important');
  });
  it('uses static product images and one shared booking component',()=>{
@@ -55,5 +55,24 @@ describe('marketing redesign guardrails',()=>{
  it('uses real captured thumbnails and preserves the blog collection',()=>{
   for(const name of ['templates','validation','agent']) expect(existsSync(`public/screens/product/${name}.webp`)).toBe(true);
   expect(readdirSync('src/content/blog').length).toBeGreaterThan(100);
+ });
+ it('labels the example and links from the overview to the existing active dashboard',()=>{
+  const example=source('src/components/marketing/ValidationExample.astro');
+  expect(example).toContain('Illustrative result. No email was checked.');
+  expect(example).not.toMatch(/<(form|input|button)\b/);
+  const validation=source('src/components/marketing/ValidationOverview.astro');
+  expect(validation).toContain('href="#interactive-dashboard"');
+  expect(validation).toContain('href="#api-reference"');
+  expect(source('src/pages/validation.astro')).toContain('id="interactive-dashboard"');
+ });
+ it('keeps analytics, the partner strip and the regional offer without bringing back the popup',()=>{
+  const layout=source('src/layouts/Layout.astro');
+  const extras=source('src/components/NetworkExtras.astro');
+  const footer=source('src/components/Footer.astro');
+  expect(layout).toContain('https://app.laravelmail.com/lm.js?');
+  expect(extras).toContain('aria-label="Partner sites"');
+  expect(extras).toContain('https://pensiuneamorii.ro/embeds/winter-modal.js');
+  expect(footer.indexOf('<NetworkExtras')).toBeLessThan(footer.indexOf('<footer'));
+  expect([layout,extras,footer].join('')).not.toMatch(/leadscaptain[-_ ](?:promo|popup|banner)|lc[-_](?:promo|popup)/i);
  });
 });

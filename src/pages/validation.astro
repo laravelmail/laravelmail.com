@@ -1,5 +1,5 @@
 ---
-import ProductIntro from "../components/marketing/ProductIntro.astro";
+import ValidationOverview from "../components/marketing/ValidationOverview.astro";
 import Layout from "../layouts/Layout.astro";
 import ValidationDashboard from "../components/validation/ValidationDashboard";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
@@ -144,7 +144,7 @@ db.export_valid_emails("verified_leads.csv")`;
         }
     </script>
 
-    <ProductIntro eyebrow="CHECK / EMAIL VALIDATION" title="Better signals." accent="Before you send." description="Inspect email syntax, domains and risk signals from one interface. Use the verdict to review your list, not as a promise of delivery." image="/screens/product/validation.webp" alt="Actual Laravel Mail validation interface with service status and domain lists" href="#interactive-dashboard" cta="Open the validation tools" />
+    <ValidationOverview />
     <!-- Interactive Dashboard -->
     <section id="interactive-dashboard" class="lm-tool-section">
         <div class="container-custom">
@@ -550,6 +550,16 @@ db.export_valid_emails("verified_leads.csv")`;
                         </ul>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+    <section class="lm-section">
+        <div class="lm-shell lm-cta-panel lm-landing-cta lm-landing-cta-validation">
+            <div>
+                <span class="lm-eyebrow">EMAIL VALIDATION</span>
+                <h2>Check your list<br />before you send<span class="lm-gradient">.</span></h2>
+                <p class="lm-lead">See how the validator fits into your existing Laravel workflow.</p>
+                <a class="lm-button" href="#interactive-dashboard">Try email validation <span aria-hidden="true">→</span></a>
             </div>
         </div>
     </section>

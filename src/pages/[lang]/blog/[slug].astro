@@ -69,7 +69,7 @@ const blogPostSchema = {
 
 <Layout title={`${title} | Laravel Mail Blog`.length <= 60 ? `${title} | Laravel Mail Blog` : truncateAtWord(title, 60)} description={excerpt}>
     <script type="application/ld+json" set:html={JSON.stringify(blogPostSchema)} />
-    <article class="pt-32 pb-20 bg-brand-bg">
+    <article class="lm-blog-post pt-32 pb-20 bg-brand-bg">
         <div class="container-custom">
             <!-- Header -->
             <div class="max-w-4xl mx-auto mb-12 text-center">

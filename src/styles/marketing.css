@@ -32,12 +32,6 @@ h1,h2,h3,h4 {font-family:'Sora','Nunito',sans-serif;letter-spacing:-.035em}
 .lm-header nav a::after,.lm-footer nav a::after {display:none}
 .lm-header nav a {padding-block:8px}
 
-/* The writer is an existing Preact island. Its built-in dark variants now
-   follow this site's dark surface rather than the visitor's OS setting. */
-.lm-agent>astro-island>div{border-radius:18px;border-color:#ffffff1c;background:#111525}
-.lm-agent .dark\:bg-gray-900{background-color:#111525}
-.lm-agent .dark\:bg-gray-800{background-color:#1b1c30}
-.lm-agent a{text-decoration:none}
 .lm-contact-details a,.lm-booking-note a {color:#c6a6ff}
 
 .lm-validation-shell{width:100%;margin-inline:auto}

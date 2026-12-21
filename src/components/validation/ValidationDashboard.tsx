@@ -546,7 +546,7 @@ export default function ValidationDashboard() {
                         </button>
                       </div>
 
-                      <div className="mt-4 flex flex-col gap-3 md:flex-row">
+                      <div className="lm-validation-domain-controls mt-4 flex flex-col gap-3 md:flex-row">
                         <label className="sr-only" for={`${listName}-domain`}>
                           {toTitle(listName)} domain
                         </label>

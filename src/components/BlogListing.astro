@@ -21,7 +21,7 @@ if (total <= 5) {
 }
 ---
 
-<section class="pt-32 pb-20 bg-brand-bg relative overflow-hidden">
+<section class="lm-blog-index pt-32 pb-20 bg-brand-bg relative overflow-hidden">
     <div class="absolute inset-0 opacity-10">
         <div class="absolute inset-0 bg-repeat bg-[url('/grid-pattern.svg')]"></div>
     </div>
@@ -39,7 +39,7 @@ if (total <= 5) {
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {page.data.map((post: any) => (
                 <article class="flex flex-col bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-brand-primary/50 transition-all duration-300 group">
-                    <a href={`/blog/${post.id.replace('.json', '')}/`} class="block overflow-hidden aspect-video relative bg-brand-bg-darker flex items-center justify-center p-12">
+                    <a href={`/blog/${post.id.replace('.json', '')}/`} class="block overflow-hidden aspect-video relative lm-blog-thumbnail bg-brand-bg-darker flex items-center justify-center p-12">
                         <img
                             src={Logo.src}
                             alt={post.data.title}

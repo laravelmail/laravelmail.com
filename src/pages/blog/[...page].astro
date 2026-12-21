@@ -47,7 +47,7 @@ const postPageTitle = postFullTitle.length <= 60 ? postFullTitle : truncateAtWor
             "keywords": post.data.tags.join(", "),
             "articleSection": "Email Marketing"
         })} />
-        <article class="pt-32 pb-20 bg-brand-bg">
+        <article class="lm-blog-post pt-32 pb-20 bg-brand-bg">
             <div class="container-custom">
                 <div class="max-w-4xl mx-auto mb-12 text-center">
                     <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
@@ -62,7 +62,7 @@ const postPageTitle = postFullTitle.length <= 60 ? postFullTitle : truncateAtWor
                         {post.data.title}
                     </h1>
                     <div class="flex items-center justify-center gap-4">
-                        <img src={post.data.authorAvatar === "/favicon.svg" ? post.data.authorAvatar : "https://avatars.githubusercontent.com/u/2276408?v=4"} alt={post.data.authorAvatar === "/favicon.svg" ? "Laravel Mail" : post.data.author} class="w-12 h-12 rounded-full border-2 border-brand-primary" />
+                        <img src={post.data.authorAvatar === "/favicon.svg" ? post.data.authorAvatar : "https://avatars.githubusercontent.com/u/2276408?v=4"} alt={post.data.authorAvatar === "/favicon.svg" ? "Laravel Mail" : post.data.author} class="w-12 h-12 rounded-full border-2 border-brand-primary lm-blog-avatar" />
                         <div class="text-left">
                             <p class="text-white font-bold">{post.data.author}</p>
                             <p class="text-gray-400 text-sm">{post.data.authorRole}</p>

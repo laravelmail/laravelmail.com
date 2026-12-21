@@ -10,6 +10,9 @@ import BetaModal from "../components/BetaModal.astro";
 
 import "../styles/global.css";
 import "../styles/marketing.css";
+import "../styles/marketing-light.css";
+import "../styles/marketing-overview.css";
+import "@fontsource-variable/inter";
 import "@fontsource/sora/400.css";
 import "@fontsource/sora/600.css";
 import "@fontsource/sora/700.css";
@@ -46,7 +49,7 @@ const safeDescription = truncateAtWord(description, 160);
 ---
 
 <!doctype html>
-<html lang={lang} class="dark">
+<html lang={lang} class="marketing-light">
   <head>
     <!-- Set before first paint so scroll-reveal only hides content when JS can reveal it again -->
     <script is:inline>
@@ -56,9 +59,9 @@ const safeDescription = truncateAtWord(description, 160);
     <title>{safeTitle}</title>
     <meta name="description" content={safeDescription} />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=5" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#f8f8ff" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="handheldfriendly" content="true" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -302,7 +305,7 @@ const safeDescription = truncateAtWord(description, 160);
     <meta name="google-adsense-account" content="ca-pub-6836700493760647" />
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6836700493760647" crossorigin="anonymous"></script>
   </head>
-  <body class="min-h-screen flex flex-col bg-brand-bg text-white">
+  <body class="min-h-screen flex flex-col">
     <div id="lm-navigation-progress" data-state="idle" aria-hidden="true" transition:persist="navigation-progress"></div>
     <script>import "../scripts/navigation-progress";</script>
     <!-- Google Tag Manager (noscript) -->

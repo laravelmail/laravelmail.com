@@ -220,3 +220,33 @@
     padding: 8px;
   }
 }
+
+/* Use the marketing palette for the launcher and the portal it opens. */
+html.marketing-light {
+  --docsearch-primary-color: #b50020;
+  --docsearch-text-color: #121a32;
+  --docsearch-muted-color: #4e576d;
+  --docsearch-highlight-color: #b50020;
+  --docsearch-container-background: rgba(18,26,50,.42);
+  --docsearch-modal-background: #fcfcff;
+  --docsearch-modal-shadow: 0 0 0 1px #e5e7f0, 0 24px 60px #121a3240;
+  --docsearch-searchbox-background: white;
+  --docsearch-searchbox-focus-background: white;
+  --docsearch-searchbox-shadow: 0 0 0 2px #b50020;
+  --docsearch-hit-color: #121a32;
+  --docsearch-hit-active-color: white;
+  --docsearch-hit-background: white;
+  --docsearch-key-gradient: linear-gradient(white,#e9ebf8);
+  --docsearch-key-shadow: inset 0 -1px 0 0 #c4c8da;
+  --docsearch-key-pressed-shadow: inset 0 0 0 1px #b50020;
+  --docsearch-footer-background: #f4f4ff;
+  --docsearch-footer-shadow: 0 -1px 0 0 #e5e7f0;
+}
+.marketing-light .DocSearch-Button { background:white; border-color:#d6d9e9; }
+.marketing-light .DocSearch-Button:focus-visible { outline:2px solid #3556bc!important; outline-offset:3px; }
+.marketing-light .DocSearch-Search-Icon { color:#465572; }
+.marketing-light .DocSearch-Button:hover .DocSearch-Search-Icon { color:#b50020; }
+.marketing-light .DocSearch-Container { color-scheme:light; }
+.marketing-light :is(.DocSearch-Hit-source,.DocSearch-MagnifierLabel,.DocSearch-Reset,.DocSearch-LoadingIndicator svg,.DocSearch-Hit mark) { color:#b50020; }
+.marketing-light .DocSearch-Hit[aria-selected='true'] a { background:#b50020; border-color:#b50020; }
+.marketing-light .DocSearch-Hit[aria-selected='true'] mark { color:white; }
