@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Layout from "../../layouts/Layout.astro";
 import CTASection from "../../components/CTASection.astro";
-import BlogLeadscaptainPopup from "../../components/BlogLeadscaptainPopup.astro";
 import BlogListing from "../../components/BlogListing.astro";
 import { injectSeoLinks } from "../../scripts/seo-utils";
 import { demoteContentH1, truncateAtWord } from "../../scripts/seo-text";
@@ -97,7 +96,6 @@ const postPageTitle = postFullTitle.length <= 60 ? postFullTitle : truncateAtWor
             </div>
         </article>
         <CTASection />
-        <BlogLeadscaptainPopup />
     </Layout>
 
     <style is:global>
