@@ -8,14 +8,14 @@ const t = useTranslations(lang);
 ---
 
 <Layout
-    title="Laravel Email Infrastructure Powered by KumoMTA - Laravel Mail"
-    description="Modern Laravel email infrastructure built on KumoMTA. Scale your email delivery with high-performance MTA designed for Laravel applications."
+    title="KumoMTA Integration for Laravel Mail"
+    description="Connect a qualified KumoMTA relay to a self-hosted Laravel Mail deployment. The relay and delivery-event tracking are opt-in."
 >
     <!-- Hero Section -->
     <section class="relative pt-20 pb-16 md:pt-32 md:pb-28 overflow-hidden">
         <div class="absolute inset-0 opacity-10">
             <div
-                class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,#7c3aed_0%,transparent_50%)]"
+                class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,var(--lm-accent)_0%,transparent_50%)]"
             >
             </div>
         </div>
@@ -23,18 +23,17 @@ const t = useTranslations(lang);
         <div class="container-custom relative z-10">
             <div class="max-w-4xl mx-auto text-center mb-16">
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-sm font-medium mb-6">
-                    <span>🚀</span>
-                    <span>Open Source MTA</span>
+                    <span>Open-source mail transfer agent</span>
                 </div>
                 <h1
                     class="text-5xl md:text-7xl text-white font-extrabold leading-[1.1] tracking-tight animate-on-scroll"
                 >
-                    Laravel Email Infrastructure <span class="gradient-text">Powered by KumoMTA</span>
+                    KumoMTA integration <span class="gradient-text">for Laravel Mail</span>
                 </h1>
                 <p
                     class="mt-8 text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto animate-on-scroll delay-1"
                 >
-                    Modern Laravel applications depend heavily on email. From transactional notifications and authentication messages to marketing campaigns and user engagement workflows, reliable email delivery is critical for any serious SaaS product.
+                    Connect a KumoMTA relay you operate to a self-hosted Laravel Mail deployment. The relay and delivery-event tracking are opt-in and disabled by default. Use your own submission hostname when you configure the relay.
                 </p>
                 <div
                     class="mt-10 flex flex-col sm:flex-row gap-5 justify-center animate-on-scroll delay-2"
@@ -220,10 +219,10 @@ const t = useTranslations(lang);
                     How LaravelMail Simplifies KumoMTA for Developers
                 </h2>
                 <p class="text-xl text-gray-300 leading-relaxed mb-8">
-                    LaravelMail provides a developer-focused platform that integrates the power of KumoMTA with a simple interface and APIs designed for Laravel applications.
+                    Laravel Mail can connect to KumoMTA over SMTP and optionally receive delivery events from a configured relay.
                 </p>
                 <p class="text-xl text-gray-300 leading-relaxed">
-                    Instead of managing your own MTA cluster, LaravelMail provides a ready-to-use infrastructure optimized for Laravel developers. This allows teams to benefit from high-performance email delivery without needing to operate complex mail servers.
+                    Use an authenticated relay you operate or have qualified. For direct delivery, check your sending IP, reverse DNS, outbound SMTP and sender-domain authentication before enabling it. Your existing provider remains the default unless you explicitly change it.
                 </p>
             </div>
         </div>
@@ -237,13 +236,13 @@ const t = useTranslations(lang);
                     Simple SMTP Integration With Laravel
                 </h2>
                 <p class="text-xl text-gray-300 leading-relaxed mb-8">
-                    LaravelMail can be integrated directly using Laravel's built-in mail system. Configuration only requires updating the SMTP settings inside your Laravel application.
+                    For a separate Laravel application, configure Laravel’s SMTP transport with the submission hostname and credentials of your qualified KumoMTA relay. This example is for Laravel’s standard SMTP configuration, not a change to the Laravel Mail application’s default mailer.
                 </p>
 
                 <div class="bg-gray-900 rounded-2xl p-8 border border-white/10 mb-8">
                     <h3 class="text-lg font-bold text-white mb-4">Example .env configuration:</h3>
                     <pre class="text-gray-300 font-mono text-sm overflow-x-auto"><code>MAIL_MAILER=smtp
-MAIL_HOST=smtp.laravelmail.com
+MAIL_HOST=relay.example.com
 MAIL_PORT=587
 MAIL_USERNAME=your_username
 MAIL_PASSWORD=your_password
@@ -256,7 +255,7 @@ MAIL_ENCRYPTION=tls</code></pre>
                 </div>
 
                 <p class="text-xl text-gray-300 leading-relaxed text-center">
-                    This makes it possible to use LaravelMail without modifying application logic.
+                    Use an authenticated, TLS-protected submission endpoint. SMTP acceptance does not guarantee inbox delivery.
                 </p>
             </div>
         </div>
@@ -270,7 +269,7 @@ MAIL_ENCRYPTION=tls</code></pre>
                     API Integration for Advanced Workflows
                 </h2>
                 <p class="text-xl text-gray-300 leading-relaxed mb-8">
-                    In addition to SMTP, LaravelMail provides APIs that allow developers to build more advanced messaging workflows.
+                    Laravel Mail’s own API handles application workflows. It is separate from KumoMTA’s message-injection API; the two endpoints are not interchangeable.
                 </p>
                 <div class="bg-brand-bg-card/40 backdrop-blur-md rounded-2xl p-8 shadow-lg border border-white/10">
                     <p class="text-lg text-gray-300 leading-relaxed">
@@ -396,15 +395,15 @@ MAIL_ENCRYPTION=tls</code></pre>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-brand-bg-card/40 backdrop-blur-md rounded-2xl p-8 shadow-lg border border-white/10">
                         <h3 class="text-xl font-bold text-white mb-3">Developer-Friendly Integration</h3>
-                        <p class="text-gray-400 leading-relaxed">SMTP and API integrations allow Laravel applications to connect quickly without complex setup.</p>
+                        <p class="text-gray-400 leading-relaxed">Use Laravel’s SMTP transport for your relay and the Laravel Mail API for supported application workflows.</p>
                     </div>
                     <div class="bg-brand-bg-card/40 backdrop-blur-md rounded-2xl p-8 shadow-lg border border-white/10">
                         <h3 class="text-xl font-bold text-white mb-3">Scalable Infrastructure</h3>
-                        <p class="text-gray-400 leading-relaxed">The underlying KumoMTA engine enables high-volume email delivery suitable for growing platforms.</p>
+                        <p class="text-gray-400 leading-relaxed">KumoMTA manages its own outbound queues and retry policies when it accepts a message.</p>
                     </div>
                     <div class="bg-brand-bg-card/40 backdrop-blur-md rounded-2xl p-8 shadow-lg border border-white/10">
                         <h3 class="text-xl font-bold text-white mb-3">Operational Simplicity</h3>
-                        <p class="text-gray-400 leading-relaxed">Teams do not need to manage mail servers, queue systems, or deliverability infrastructure.</p>
+                        <p class="text-gray-400 leading-relaxed">Your relay operator remains responsible for the mail server, its queues and deliverability.</p>
                     </div>
                     <div class="bg-brand-bg-card/40 backdrop-blur-md rounded-2xl p-8 shadow-lg border border-white/10">
                         <h3 class="text-xl font-bold text-white mb-3">Flexibility</h3>
@@ -469,7 +468,7 @@ MAIL_ENCRYPTION=tls</code></pre>
                     By providing scalable infrastructure, simple integrations, and modern delivery technology, LaravelMail allows development teams to focus on building great products while maintaining reliable email communication.
                 </p>
                 <p class="text-2xl text-gray-300 leading-relaxed font-medium">
-                    For Laravel developers who want full control over their email systems without managing complex infrastructure, LaravelMail provides a powerful and practical solution.
+                    Start with a staging relay and a test recipient you control before considering any production provider change.
                 </p>
             </div>
         </div>

@@ -1,50 +1,26 @@
 ---
-const partners = [
-  { host: 'laravelcompany.com', name: 'Laravel Company', about: 'Laravel development agency' },
-  { host: 'laravelmail.com', name: 'Laravel Mail', about: 'Self-hosted email marketing' },
-  { host: 'laravelseo.com', name: 'Laravel SEO', about: 'SEO reports and tools' },
-  { host: 'laravelsocial.com', name: 'Laravel Social', about: 'Social media scheduler' },
-  { host: 'laravelsms.com', name: 'Laravel SMS', about: 'SMS for Laravel' },
-  { host: 'laravelvoip.com', name: 'Laravel VoIP', about: 'VoIP telephony' },
-  { host: 'laravelgpt.com', name: 'Laravel GPT', about: 'Self-hosted AI infrastructure' },
-  { host: 'laravelcart.com', name: 'Laravel Cart', about: 'Modular commerce for Laravel' },
-  { host: 'laravelbooking.com', name: 'Laravel Booking', about: 'Self-hosted booking system' },
-  { host: 'laravelgit.com', name: 'Laravel Git', about: 'Self-hosted Git for Laravel teams' },
-  { host: 'drupalcompany.com', name: 'Drupal Company', about: 'Drupal development' },
-  { host: 'magentocompany.com', name: 'Magento Company', about: 'Magento development' },
-  { host: 'phpteacher.com', name: 'PHP Teacher', about: 'Learn PHP for free' },
-  { host: 'balcanphp.com', name: 'Balcan PHP', about: 'PHP and web conference' },
+const products = [
+  ['Laravel SEO', 'https://laravelseo.com/', 'laravel-seo'],
+  ['Laravel GPT', 'https://laravelgpt.com/', 'laravel-gpt'],
+  ['Laravel UI', 'https://laravelcompany.com/software/laravel-ui/', 'laravel-ui'],
+  ['LeadsCaptain', 'https://laravelcompany.com/software/leads-captain/', 'leads-captain'],
+  ['Laravel Company', 'https://laravelcompany.com/', 'laravel-company'],
+  ['Laravel Social', 'https://laravelsocial.com/', 'laravel-social'],
+  ['Laravel SMS', 'https://laravelsms.com/', 'laravel-sms'],
+  ['Laravel VoIP', 'https://laravelvoip.com/', 'laravel-voip'],
+  ['Laravel Cart', 'https://laravelcart.com/', 'laravel-cart'],
+  ['Laravel Booking', 'https://laravelbooking.com/', 'laravel-booking'],
+  ['Laravel Git', 'https://laravelgit.com/', 'laravel-git'],
 ];
 ---
-
-<section class="lc-net" aria-label="Partner sites">
-  <div class="lc-net-inner">
-    <p class="lc-net-title">Our network</p>
-    <ul class="lc-net-list">
-      {partners.map((p) => (
-        <li data-host={p.host}><a href={`https://${p.host}`} rel="noopener" title={p.about}><strong>{p.name}</strong><span>{p.about}</span></a></li>
-      ))}
-    </ul>
-  </div>
+<section class="lm-network lm-shell" aria-label="Partner sites">
+  <h2>Proud to build our own products</h2>
+  <ul>
+    {products.map(([name, href, mark]) => (
+      <li><a href={href}><img src={`/network-marks/${mark}.webp`} alt="" width="40" height="40" loading="lazy" decoding="async" />{name}</a></li>
+    ))}
+  </ul>
 </section>
-
-<style is:global>
-  .lc-net{background:#0b1020;color:#cbd5e1;border-top:1px solid rgba(255,255,255,.1);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;position:relative;z-index:1}
-  .lc-net-inner{max-width:80rem;margin:0 auto;padding:2rem 1.25rem}
-  .lc-net-title{margin:0 0 1rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;font-weight:700}
-  .lc-net-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem}
-  .lc-net-list a{display:block;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:.6rem;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
-  .lc-net-list a:hover{border-color:#8b5cf6;background:rgba(139,92,246,.1)}
-  .lc-net-list strong{display:block;color:#fff;font-size:.9rem}
-  .lc-net-list span{display:block;font-size:.78rem;color:#94a3b8;margin-top:.1rem}
-</style>
-
-<script is:inline>
-(function () {
-  var host = location.hostname.replace(/^www\./, '');
-  document.querySelectorAll('.lc-net-list li').forEach(function (li) { if (li.getAttribute('data-host') === host) li.style.display = 'none'; });
-})();
-</script>
 
 <!-- Winter offer modal: shown only to visitors in Romania (country check inside the script) -->
 <script is:inline async src="https://pensiuneamorii.ro/embeds/winter-modal.js"></script>

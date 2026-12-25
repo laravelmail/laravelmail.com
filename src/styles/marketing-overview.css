@@ -1,9 +1,9 @@
 /* Approved light marketing overviews. Scoped names leave interactive tool islands alone. */
 .lm-redesign {
-  --ink: #121a32;
-  --muted: #4e576d;
-  --red: #d90022;
-  --border: #e5e7f0;
+  --ink: var(--lm-ink);
+  --muted: var(--lm-muted);
+  --red: var(--lm-accent);
+  --border: var(--lm-line);
 }
 .lm-redesign :is(h1, h2, h3, p, figure, ul, ol) {
   margin: 0;
@@ -26,7 +26,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(180deg, #f7f7ff 0%, #f6f6ff 52%, #fcfcff 100%);
+  background: linear-gradient(180deg, var(--lm-tint), var(--lm-paper));
   padding: 54px 0 42px;
 }
 .lm-r-lead {
@@ -42,8 +42,8 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.075em;
-  background: #ffe8ec;
-  color: #b50024;
+  background: var(--lm-accent-soft);
+  color: var(--lm-accent-deep);
   padding: 8px 12px;
   border-radius: 50px;
 }
@@ -60,7 +60,7 @@
 }
 .lm-r-lead p {
   max-width: 530px;
-  color: #3e485f;
+  color: var(--lm-text);
   font-size: 18px;
   line-height: 1.59;
 }
@@ -92,7 +92,7 @@
   box-shadow: 0 4px 9px #af0c2420;
 }
 .lm-r-primary:hover {
-  background: #b50020;
+  background: var(--lm-accent-deep);
 }
 .lm-r-outline {
   border-color: #a8acbd;
@@ -119,22 +119,22 @@
 }
 .lm-r-visual:before {
   inset: -36px -48px -24px;
-  background: linear-gradient(126deg, #dddfff70, #c4c8ffb0 72%, #edddff70);
+  background: linear-gradient(126deg, #f8dce470, #ebbecb86 72%, #fae6ea70);
   border-radius: 68% 35% 70% 30%;
   transform: rotate(-17deg);
 }
 .lm-r-visual:after {
   inset: -14px -66px -8px 6%;
-  background: linear-gradient(134deg, #adaaf069, #bbc4fb3b 58%, #fbe0f14f);
+  background: linear-gradient(134deg, #e4a9bb49, #f2cbd13b 58%, #fbe0eb4f);
   border-radius: 30% 70% 40% 52%;
   transform: rotate(-29deg);
 }
 .lm-r-preview {
   background: #fff;
-  border: 1px solid #e7e7f3;
+  border: 1px solid var(--lm-line);
   border-radius: 19px;
   padding: 20px 21px 15px;
-  box-shadow: 0 19px 42px #353a7c21;
+  box-shadow: 0 19px 42px #58263721;
   position: relative;
 }
 .lm-r-previewhead {
@@ -162,8 +162,8 @@
   width: 39px;
   height: 39px;
   border-radius: 10px;
-  background: #ffecef;
-  color: #c60024;
+  background: var(--lm-accent-soft);
+  color: var(--lm-accent-deep);
   flex: none;
 }
 .lm-r-previewmark svg {
@@ -172,10 +172,10 @@
 .lm-r-sample {
   margin-left: auto;
   text-align: center;
-  border: 1px solid #e7e8f1;
+  border: 1px solid var(--lm-line);
   border-radius: 30px;
-  background: #f7f7fd;
-  color: #464e68;
+  background: var(--lm-tint);
+  color: var(--lm-text);
   font-size: 9px;
   letter-spacing: 0.08em;
   font-weight: 750;
@@ -191,7 +191,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 10px;
-  background: #fcfcff;
+  background: var(--lm-paper);
   font-size: 14px;
 }
 .lm-r-score {
@@ -249,7 +249,7 @@
 .lm-r-preview li svg {
   width: 16px;
   height: 16px;
-  color: #536288;
+  color: var(--lm-muted);
 }
 .lm-r-preview li small {
   border-radius: 20px;
@@ -261,7 +261,7 @@
 }
 .lm-r-preview figcaption {
   font-size: 11px;
-  color: #515b72;
+  color: var(--lm-muted);
   margin-top: 8px;
 }
 .lm-r-benefits ul {
@@ -269,8 +269,8 @@
   padding: 13px 4px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid #e7e8f2;
-  background: #f2f3ff;
+  border: 1px solid var(--lm-line);
+  background: var(--lm-tint);
   border-radius: 13px;
 }
 .lm-r-benefits li {
@@ -283,12 +283,12 @@
   padding: 3px 9px;
 }
 .lm-r-benefits svg {
-  color: #3556bc;
+  color: var(--lm-accent-deep);
   width: 19px;
   flex: none;
 }
 .lm-r-benefits li + li {
-  border-left: 1px solid #d5d7e7;
+  border-left: 1px solid var(--lm-line);
 }
 .lm-r-section {
   padding-top: 46px;
@@ -348,7 +348,7 @@
 .lm-r-textlink {
   font-size: 13px;
   font-weight: 760;
-  color: #b90020;
+  color: var(--lm-accent-deep);
   margin-top: auto;
   padding-top: 14px;
 }
@@ -381,8 +381,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #ebefff;
-  color: #3557b7;
+  background: var(--lm-accent-soft);
+  color: var(--lm-accent-deep);
 }
 .lm-r-step b {
   position: absolute;
@@ -451,7 +451,7 @@
     border-left: 0;
   }
   .lm-r-benefits li:nth-child(n + 3) {
-    border-top: 1px solid #d5d7e7;
+    border-top: 1px solid var(--lm-line);
   }
   .lm-r-section {
     padding-top: 34px;
@@ -498,7 +498,7 @@
   color: var(--ink);
 }
 #main-content .lm-redesign .lm-r-textlink {
-  color: #b90020;
+  color: var(--lm-accent-deep);
 }
 .lm-r-flow .lm-r-textlink {
   display: inline-block;

@@ -13,8 +13,8 @@ const groups = [
  {title:'Legal', links:[['Privacy Policy','/privacy/'],['Terms of Service','/terms-of-service/'],['Cookie Policy','/cookie-policy/']]},
 ];
 ---
-<NetworkExtras transition:persist="network" />
 <footer class="lm-footer">
+ <NetworkExtras transition:persist="network" />
  <div class="lm-shell">
   <div class="lm-footer-grid">
    <div><a href={url('/')} aria-label="Laravel Mail home"><Brand /></a><p class="lm-muted">Open-source email marketing.<br />Your infrastructure. Your control.</p>
@@ -24,6 +24,14 @@ const groups = [
    {groups.map(g => <div><h2>{g.title}</h2><ul>{g.links.map(([label,path])=><li><a href={url(path)}>{label}</a></li>)}</ul></div>)}
   </div>
   <div class="lm-footer-bottom"><span>© {new Date().getFullYear()} Laravel Mail · <a href="https://laravelcompany.com">Laravel Company</a></span><div><a href="https://github.com/laravelmail">GitHub</a><a href="https://www.linkedin.com/company/laravelmail">LinkedIn</a><a href="/sitemap-index.xml">Sitemap</a></div></div>
+  <nav class="lm-footer-network" aria-label="Our network">
+   <a class="lm-footer-network-title" href="https://laravelcompany.com/network/">Our network</a>
+   <a href="https://magentocompany.com/">Magento Company</a>
+   <a href="https://drupalcompany.com/">Drupal Company</a>
+   <a href="https://phpteacher.com/">PHP Teacher</a>
+   <a href="https://balcanphp.com/">Balcan PHP</a>
+   <a href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span> Top</a>
+  </nav>
   <nav class="lm-languages" aria-label="Language"><a href="/" lang="en">English</a><a href="/es/" lang="es">Español</a><a href="/ru/" lang="ru">Русский</a><a href="/zh/" lang="zh">中文</a></nav>
  </div>
 </footer>
