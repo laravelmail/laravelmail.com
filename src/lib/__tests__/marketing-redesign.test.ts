@@ -72,7 +72,9 @@ describe('marketing redesign guardrails',()=>{
   expect(layout).toContain('https://app.laravelmail.com/lm.js?');
   expect(extras).toContain('aria-label="Partner sites"');
   expect(extras).toContain('https://pensiuneamorii.ro/embeds/winter-modal.js');
-  expect(footer.indexOf('<NetworkExtras')).toBeLessThan(footer.indexOf('<footer'));
+  expect(footer.indexOf('<NetworkExtras')).toBeGreaterThan(footer.indexOf('<footer'));
+  expect(footer).toContain('https://laravelcompany.com/network/');
+  expect(footer).toContain('aria-label="Back to top"');
   expect([layout,extras,footer].join('')).not.toMatch(/leadscaptain[-_ ](?:promo|popup|banner)|lc[-_](?:promo|popup)/i);
  });
 });

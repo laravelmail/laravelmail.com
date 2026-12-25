@@ -1,15 +1,16 @@
 /* Marketing-site palette only. App, API, route and embed behavior are unchanged. */
 html.marketing-light {
   color-scheme: light;
-  --lm-ink: #121a32;
-  --lm-text: #3e485f;
-  --lm-muted: #4e576d;
-  --lm-accent: #d90022;
-  --lm-accent-deep: #b50020;
-  --lm-line: #e5e7f0;
+  --lm-ink: #211a20;
+  --lm-text: #433841;
+  --lm-muted: #5f515b;
+  --lm-accent: #c41230;
+  --lm-accent-deep: #a71029;
+  --lm-line: #eadfe4;
   --lm-white: #fff;
-  --lm-paper: #fcfcff;
-  --lm-tint: #f4f4ff;
+  --lm-paper: #fffdfd;
+  --lm-tint: #f9f1f3;
+  --lm-accent-soft: #fbe9ed;
   --bg-body: var(--lm-paper);
   --brand-bg-darker: var(--lm-tint);
 }
@@ -25,7 +26,7 @@ html.marketing-light {
   max-width: 1144px;
 }
 .marketing-light .lm-header {
-  background: rgba(248, 248, 255, 0.96);
+  background: rgb(255 253 253 / 96%);
   border-color: var(--lm-line);
 }
 .marketing-light .lm-nav {
@@ -36,19 +37,21 @@ html.marketing-light {
   color: var(--lm-ink);
 }
 .marketing-light .lm-brand img {
-  width: 34px;
-  height: 34px;
+  width: 46px;
+  height: 33px;
+  flex: none;
 }
 .marketing-light .lm-brand > span {
   font:
     760 21px/1.15 "Inter Variable",
     system-ui,
     sans-serif;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
 }
 .marketing-light .lm-brand > span > span {
   display: inline;
   color: var(--lm-accent);
+  margin-inline-start: .12em;
   font: inherit;
   letter-spacing: inherit;
 }
@@ -56,7 +59,7 @@ html.marketing-light {
   color: var(--lm-ink);
 }
 .marketing-light .lm-desktop-nav {
-  gap: 20px;
+  gap: clamp(10px, 1.45vw, 20px);
 }
 .marketing-light .lm-desktop-nav a {
   position: relative;
@@ -75,11 +78,16 @@ html.marketing-light {
   border-radius: 2px;
 }
 .marketing-light .lm-mobile-nav summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
   color: var(--lm-ink);
   border-color: #d6d9e9;
   background: white;
   min-height: 42px;
 }
+.marketing-light .lm-mobile-nav summary span { margin-left: 0; }
 .marketing-light .lm-mobile-nav nav {
   background: white;
   border-color: var(--lm-line);
@@ -197,12 +205,12 @@ html.marketing-light {
 }
 .marketing-light :is(.lm-product-hero, .lm-solutions-hero) {
   background:
-    radial-gradient(ellipse at 82% 15%, #e1e2ff 0%, transparent 43%),
-    linear-gradient(#f7f7ff, var(--lm-paper));
+    radial-gradient(ellipse at 82% 15%, var(--lm-accent-soft) 0%, transparent 48%),
+    linear-gradient(var(--lm-tint), var(--lm-paper));
 }
 .marketing-light .lm-cta-panel {
-  background: linear-gradient(111deg, #f6f6ff 5%, #e8eaff 65%, #d8dbff);
-  border-color: #e7e5f8;
+  background: linear-gradient(111deg, var(--lm-paper) 5%, var(--lm-tint) 60%, var(--lm-accent-soft));
+  border-color: var(--lm-line);
   color: var(--lm-ink);
 }
 .marketing-light .lm-cta-panel::before {
@@ -229,7 +237,7 @@ html.marketing-light {
 }
 .marketing-light .lm-footer {
   color: var(--lm-muted);
-  background: #f7f7fd;
+  background: var(--lm-tint);
   border-color: var(--lm-line);
 }
 .marketing-light .lm-footer :is(a, address) {
@@ -244,24 +252,66 @@ html.marketing-light {
 .marketing-light .lm-footer-bottom {
   border-color: var(--lm-line);
 }
-.marketing-light .lc-net {
-  background: #f0f2fc;
+.marketing-light .lm-network {
+  text-align: center;
+  padding-bottom: 32px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--lm-line);
+}
+.marketing-light .lm-network h2,
+.marketing-light .lm-footer-network .lm-footer-network-title {
+  text-transform: uppercase;
+  color: var(--lm-accent-deep);
+  letter-spacing: .12em;
+  font-size: 11px;
+  font-weight: 800;
+}
+.marketing-light .lm-network ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  max-width: 850px;
+  margin-inline: auto;
+}
+.marketing-light .lm-network li {
+  margin: 0;
+  flex: 0 0 128px;
+}
+.marketing-light .lm-network li a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-height: 76px;
+  padding: 8px 4px;
   color: var(--lm-ink);
-  border-color: var(--lm-line);
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 10px;
 }
-.marketing-light .lc-net :is(.lc-net-title, .lc-net-list span) {
-  color: var(--lm-muted);
+.marketing-light .lm-network li a:hover {
+  background: var(--lm-white);
+  color: var(--lm-accent-deep);
 }
-.marketing-light .lc-net-list strong {
-  color: var(--lm-ink);
+.marketing-light .lm-network img { object-fit: contain; }
+.marketing-light .lm-footer-network {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding-top: 17px;
+  margin-top: 17px;
+  border-top: 1px solid var(--lm-line);
+  font-size: 13px;
 }
-.marketing-light .lc-net-list a {
-  background: white;
-  border-color: var(--lm-line);
+.marketing-light :is(.lm-header, .lm-footer, .lm-redesign) :focus-visible {
+  outline: 2px solid var(--lm-accent-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
-.marketing-light .lc-net-list a:hover {
-  background: white;
-  border-color: var(--lm-accent);
+@media (max-width: 410px) {
+  .marketing-light .lm-brand img { width: 36px; height: 26px; }
+  .marketing-light .lm-brand > span { font-size: 18px; }
 }
 /* Legacy prose/card utilities: convert implicit dark surfaces. Code blocks, media and
    statuses keep their own foreground/background pair. */

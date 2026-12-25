@@ -6,7 +6,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import AlgoliaDocSearch from './search/AlgoliaDocSearch';
 const lang = getLangFromUrl(Astro.url);
 const url = (path: string) => withTrailingSlash(getRelativeLocaleUrl(lang, path));
-const links = [['Product','/product/'],['Solutions','/solutions/'],['Templates','/templates/'],['Validation','/validation/'],['Email Agent','/chat/'],['Blog','/blog/']];
+const links = [['Product','/product/'],['Solutions','/solutions/'],['Templates','/templates/'],['Validation','/validation/'],['Email Agent','/chat/'],['KumoMTA','/kumomta/'],['Blog','/blog/']];
 ---
 <header class="lm-header">
   <div class="lm-shell lm-nav">
@@ -18,7 +18,7 @@ const links = [['Product','/product/'],['Solutions','/solutions/'],['Templates',
     <a class="lm-button lm-header-cta" href={url('/contact')}>Book a Demo <span aria-hidden="true">↗</span></a>
     <details class="lm-mobile-nav">
       <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">☰</span></summary>
-      <nav aria-label="Mobile navigation">{links.map(([label,path]) => <a href={url(path)}>{label}</a>)}<a href={url('/contact')}>Book a Demo</a></nav>
+      <nav aria-label="Mobile navigation">{links.map(([label,path]) => <a href={url(path)} aria-current={Astro.url.pathname.replace(/\/$/,'') === url(path).replace(/\/$/,'') ? 'page' : undefined}>{label}</a>)}<a href={url('/contact')}>Book a Demo</a></nav>
     </details>
   </div>
 </header>
